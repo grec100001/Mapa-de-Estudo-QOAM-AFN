@@ -346,4 +346,4 @@
 @media(hover:hover){.option-help:hover .option-hint{display:block}}
 .option-help:focus-within .option-hint{display:block}
 .dialog-hint{margin:.6rem 0;color:var(--muted);font-size:.9rem}
-.site-credit{text-align:right;padding-block:0 1.5rem;color:var(--muted);font-size:.9rem}
+.site-credit{text-align:center;padding-block:0 1.5rem;color:var(--muted);font-size:.625rem;line-height:1.5}
