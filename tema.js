@@ -1,10 +1,17 @@
 (() => {
   const key = 'carta-aa-afn:2026:v1:tema';
   const root = document.documentElement;
+  const themes = {
+    claro: { label: 'Claro', chrome: '#153d45' },
+    escuro: { label: 'Escuro', chrome: '#142426' },
+    matrix: { label: 'Matrix', chrome: '#0d2115' },
+    dark: { label: 'Dark', chrome: '#141414' }
+  };
 
   function readTheme() {
     try {
-      return localStorage.getItem(key) === 'escuro' ? 'escuro' : 'claro';
+      const saved = localStorage.getItem(key);
+      return Object.hasOwn(themes, saved) ? saved : 'claro';
     } catch {
       return 'claro';
     }
@@ -12,7 +19,9 @@
 
   function applyTheme(theme) {
     root.dataset.tema = theme;
-    document.querySelector('meta[name="theme-color"]').content = theme === 'escuro' ? '#142426' : '#153d45';
+    document.querySelector('meta[name="theme-color"]').content = themes[theme].chrome;
+    const current = document.getElementById('current-theme');
+    if (current) current.textContent = themes[theme].label;
     const selected = document.querySelector('input[name="tema"][value="' + theme + '"]');
     if (selected) selected.checked = true;
   }
