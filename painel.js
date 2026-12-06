@@ -87,6 +87,7 @@ const redacao = {id:'redacao',name:'Simulado / Redação',icon:'book',scope:'red
   groups:practiceGroups,items:practiceGroups.flatMap(group=>group.items)};
 const practiceLabels={tema:'Tema da redação',nota:'Nota',tempo:'Tempo (minutos)'};
 const practiceKeys=redacao.items.flatMap(item=>item.fields.map(field=>item.id+'-'+field));
+// Preserve title scores in existing progress backups.
 practiceKeys.push('titulos-2026');
 for(const [i,name] of disciplines.entries()){
   practiceLabels['acertos-'+i]=name+' · Acertos / '+limits[i];
@@ -128,10 +129,8 @@ function result(item,kind,combined=false){
   const essay=metric({id:item.id.replace('-objetiva','-redacao')},kind);
   if(kind==='tempo')return sumMetric([objective,essay]);
   if(essay===null || essay>100 || values.some((v,i)=>v===null || !Number.isInteger(v) || v>limits[i]))return null;
-  const titles=Number((read('pratica:titulos-2026')||'0').replace(',','.'));
-  if(!Number.isFinite(titles) || titles<0 || titles>100)return null;
   const objectiveScore=100*objective/questionCount;
-  return Math.round((666*objectiveScore+333*essay+titles)/10+1e-9)/100;
+  return Math.round((2*objectiveScore+essay)*100/3+1e-9)/100;
 }
 function fmt(value,maximumFractionDigits=1){
   return value===null?'—':value.toLocaleString('pt-BR',{maximumFractionDigits});
@@ -181,13 +180,6 @@ $('groups').addEventListener('input',event=>{
     }
   }
   save('pratica:'+field.dataset.practice,value);
-  if(field.dataset.practice==='titulos-2026'){
-    for(const grid of $('groups').querySelectorAll('.exam-grid')){
-      const id=grid.closest('.point-row').querySelector('[data-point]').dataset.point;
-      grid.querySelector('tfoot').innerHTML=totals({id});
-    }
-    return;
-  }
   const grid=field.closest('.grp')?.querySelector('.exam-grid');
   if(grid){
     const item={id:grid.closest('.point-row').querySelector('[data-point]').dataset.point};
@@ -260,10 +252,7 @@ function renderGroups(focusNeighbor){
     return '<details class="grp" data-group="'+g.id+'" data-key="'+key+'" '+(open?'open':'')+'><summary>'+icon('down')+'<span>'+esc(g.title)+'</span><span class="gnum" title="Pontos concluídos no tópico">'+totalDone(g.items)+' / '+g.items.length+'</span></summary>'+rows+'</details>';
   }).join('');
   const empty=search?'Nenhum ponto encontrado para essa busca.':filter==='done'?'Nenhum ponto concluído nesta matéria.':'Você concluiu todos os pontos desta matéria.';
-  const titles=subject.id==='redacao'
-    ? '<div class="practice-fields titles-score"><label>Prova de Títulos · 2026 (0 a 100)<input type="number" min="0" max="100" step="any" placeholder="0" data-practice="titulos-2026" value="'+esc(read('pratica:titulos-2026')||'')+'"></label><small>Vale para todos os simulados. Em branco, a nota é calculada com zero em títulos.</small></div>'
-    : '';
-  $('groups').innerHTML=titles+(html||'<div class="empty" role="status">'+empty+'</div>');
+  $('groups').innerHTML=html||'<div class="empty" role="status">'+empty+'</div>';
   if(focusNeighbor!==undefined){
     const boxes=Array.from($('groups').querySelectorAll('details[open] input[data-point]'));
     const next=boxes[Math.min(focusNeighbor,boxes.length-1)]||$('filters').querySelector('[aria-pressed=true]');
@@ -594,10 +583,10 @@ function performanceTable(label,rows){
 function drawCharts(){
   const data=performanceData(practiceGroups);
   const overall=chartRow('Acertos na objetiva',data.objectiveHits,questionCount,data.objectiveTime)+
-    chartRow('Média final (com títulos)',data.finalScore,100,data.totalTime);
+    chartRow('Média final',data.finalScore,100,data.totalTime);
   const subjects=data.subjects.map(s=>chartRow(s.name,s.score,s.limit,s.time)).join('');
   $('charts').innerHTML='<div class="perf-heading"><p class="perf-count">Simulados considerados: <strong>'+data.considered+'</strong></p>'+
-    '<div class="perf-formula"><strong>Nota final · 2026</strong><div>(6,66 × Objetiva + 3,33 × Redação + 0,01 × Títulos) ÷ 10</div><small>Objetiva = acertos × 2. Cada nota vai de 0 a 100.</small></div></div><section><h3>Por simulado</h3>'+
+    '<div class="perf-formula"><strong>Média final dos simulados</strong><div>(2 × Objetiva + Redação) ÷ 3</div><small>Objetiva = acertos × 2. Cada nota vai de 0 a 100. A Prova de Títulos entra na nota oficial, mas fica fora desta média.</small></div></div><section><h3>Por simulado</h3>'+
     performanceTable('Prova',overall)+'</section><section><h3>Por matéria</h3>'+
     performanceTable('Matéria',subjects)+'</section><p class="perf-caption">Cada média considera os simulados com registro naquele campo. Para o tempo da prova completa, preencha as cinco matérias e a redação.</p>';
 }
