@@ -16,11 +16,6 @@
 <header class="mast">
   <div class="wrap mast-inner">
     <div class="brand"><span class="brand-badge"><img src="./marca.svg" width="39" height="39" alt=""></span><span id="project-name">Mapa de Estudo-QOAM-AFN</span></div>
-    <fieldset class="theme-picker">
-      <legend class="sr">Tema de aparência</legend>
-      <label><input class="sr" type="radio" name="tema" value="claro" checked><span><i data-icon="sun"></i>Claro</span></label>
-      <label><input class="sr" type="radio" name="tema" value="escuro"><span><i data-icon="moon"></i>Escuro</span></label>
-    </fieldset>
     <details class="pdf-menu" id="pdf-menu">
       <summary class="source"><i data-icon="file"></i>Opções<i data-icon="down"></i></summary>
       <div class="pdf-options">
@@ -29,6 +24,16 @@
         <button id="backup-save" type="button">Salvar progresso localmente</button>
         <button id="backup-restore" type="button">Restaurar progresso</button>
         <div class="option-help"><button id="materials-open" type="button" aria-describedby="materials-open-hint">Upload de arquivos complementares</button><small class="option-hint" id="materials-open-hint">Para extrair texto ou resumir o conteúdo, pode ser necessário usar uma ferramenta de OCR ou IA.</small></div>
+        <details class="theme-menu">
+          <summary>Temas<span id="current-theme"></span></summary>
+          <fieldset class="theme-picker">
+            <legend class="sr">Tema de aparência</legend>
+            <label><input type="radio" name="tema" value="claro" checked>Claro</label>
+            <label><input type="radio" name="tema" value="escuro">Escuro</label>
+            <label><input type="radio" name="tema" value="matrix">Matrix</label>
+            <label><input type="radio" name="tema" value="dark">Dark</label>
+          </fieldset>
+        </details>
       </div>
     </details>
   </div>
