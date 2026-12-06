@@ -1,4 +1,4 @@
-# Mapa de Estudos FN
+# Mapa de Estudo-QOAM-AFN
 
 Aplicação estática para acompanhar o edital, os simulados e o desempenho. O arquivo de entrada é `index.html`.
 

@@ -22,6 +22,7 @@ const shapes = {
 const icon = name => '<svg class="ico" aria-hidden="true" viewBox="0 0 24 24">'+shapes[name]+'</svg>';
 for (const holder of document.querySelectorAll('[data-icon]')) holder.innerHTML=icon(holder.dataset.icon);
 const $ = id => document.getElementById(id);
+const projectName = $('project-name').textContent;
 const esc = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const normalize = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR').trim();
 const prefix = 'carta-aa-afn:2026:v1:';
@@ -429,7 +430,7 @@ $('backup-file').addEventListener('change', async event => {
     backupStatus.textContent = 'Progresso restaurado. ' + checked.size + ' pontos concluídos na grade atual.';
   } catch (error) {
     backupStatus.textContent = error instanceof SyntaxError || error instanceof TypeError
-      ? 'Escolha um arquivo JSON exportado pelo Mapa de Estudos.'
+      ? 'Escolha um arquivo JSON exportado pelo '+projectName+'.'
       : 'O navegador não conseguiu restaurar o progresso.';
   } finally {
     input.value = '';
@@ -454,7 +455,7 @@ function installEdition(edition) {
   allItems=subjects.flatMap(s=>s.items);
   $('current-pdf').href=activePdf;
   $('exam-year').textContent=edition.year===2026?'AFN 2026/2027':'AFN '+edition.year;
-  document.title='Mapa de Estudos · FN '+edition.year;
+  document.title=projectName+' · '+edition.year;
   expanded.clear();
   filter='all'; search='';
   restoreProgress();
@@ -496,7 +497,7 @@ $('summary-period').onclick = event => {
   if (!period) return;
   const [start,end] = reportRange(new Date(),period);
   const display = day => day.split('-').reverse().join('/');
-  const lines = ['Resumos para revisão espaçada', 'Mapa de Estudos FN '+activeYear+' — Resumo '+period, display(start)+' a '+display(end)];
+  const lines = ['Resumos para revisão espaçada', projectName+' · '+activeYear+' — Resumo '+period, display(start)+' a '+display(end)];
   let count = 0;
   for (const subject of subjects) {
     const rows = [];
