@@ -339,7 +339,6 @@
 }
 
 .perf-count{margin:.5rem 0 1.3rem;color:var(--muted)}.perf-count strong{color:var(--ink)}
-.titles-score{display:grid;justify-items:start;padding-top:.8rem}.titles-score input{max-width:6rem}
 
 .perf-track.low i{background:#d2393d}
 .perf-track.high i{background:#238754}
