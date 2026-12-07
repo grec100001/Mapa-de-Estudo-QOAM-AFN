@@ -5,7 +5,7 @@
     claro: { label: 'Claro', chrome: '#153d45' },
     escuro: { label: 'Escuro', chrome: '#142426' },
     matrix: { label: 'Matrix', chrome: '#0d2115' },
-    dark: { label: 'Dark', chrome: '#141414' }
+    dark: { label: 'Cinza', chrome: '#303030' }
   };
 
   function readTheme() {
