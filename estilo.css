@@ -105,30 +105,40 @@
 :root[data-tema="matrix"] .hero { background: linear-gradient(105deg, #0a2415, #123820); }
 :root[data-tema="matrix"] .art { filter: grayscale(1) sepia(.45) hue-rotate(65deg); opacity: .45; }
 :root[data-tema="dark"] {
-  background: #080808;
-  --ink: #f0edf4;
-  --muted: #c1bac9;
-  --line: #453d4e;
-  --teal: #d8b4fe;
-  --paper: #17151b;
-  --theme-track: #110f14;
-  --raised: #26212d;
-  --active: #352942;
-  --theme-mast: #141414;
-  --theme-toggle: #d8b4fe;
-  --theme-on-toggle: #271637;
-  --theme-progress: #c084fc;
-  --theme-mint-bg: #382747;
-  --theme-mint-ink: #e9d5ff;
-  --theme-blue-bg: #282e43;
-  --theme-blue-ink: #c7d2fe;
-  --theme-sand-bg: #433128;
-  --theme-sand-ink: #f3c9a9;
-  --theme-point-border: #392f40;
-  --theme-point-done: #241c30;
+  background: #272727;
+  --ink: #fafafa;
+  --muted: #d6d6d6;
+  --line: #929292;
+  --teal: #f2f2f2;
+  --paper: #383838;
+  --theme-track: #2c2c2c;
+  --raised: #484848;
+  --active: #555555;
+  --theme-mast: #303030;
+  --theme-toggle: #ededed;
+  --theme-on-toggle: #262626;
+  --theme-progress: #fff;
+  --theme-mint-bg: #494949;
+  --theme-mint-ink: #f5f5f5;
+  --theme-blue-bg: #4d4d4d;
+  --theme-blue-ink: #f5f5f5;
+  --theme-sand-bg: #525252;
+  --theme-sand-ink: #f5f5f5;
+  --theme-point-border: #626262;
+  --theme-point-done: #444444;
 }
-:root[data-tema="dark"] .hero { background: linear-gradient(105deg, #121016, #33243e); }
-:root[data-tema="dark"] .art { filter: grayscale(1); opacity: .45; }
+:root[data-tema="dark"] .hero { background: linear-gradient(105deg, #323232, #454545); }
+:root[data-tema="dark"] .art { filter: grayscale(1); opacity: .22; }
+:root[data-tema="dark"] .exam { color: var(--ink); }
+:root[data-tema="dark"] .exam span { background: var(--muted); }
+:root[data-tema="dark"] :is(button, a, input, select, summary):focus-visible,
+:root[data-tema="dark"] .search:focus-within { outline-color: var(--ink); }
+:root[data-tema="dark"] .subject-link.active { box-shadow: inset 3px 0 var(--theme-toggle); }
+:root[data-tema="dark"] #performance-open {
+  background: var(--theme-toggle);
+  color: var(--theme-on-toggle);
+}
+:root[data-tema="dark"] #performance-open[aria-current] { box-shadow: inset 0 0 0 2px var(--theme-on-toggle); }
 
 :root[data-tema]:not([data-tema="claro"]) .mast { background: var(--theme-mast); }
 :root[data-tema]:not([data-tema="claro"]) :is(.stat, .panel, .gnum, .skip:focus) { background: var(--paper); }
