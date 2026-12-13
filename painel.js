@@ -192,12 +192,14 @@ let activeYear = 2026;
 let allItems = subjects.flatMap(subject => subject.items);
 function restoreProgress() {
   checked.clear();
+  loadExtrasAFN();
   for (const item of allItems) {
     let value = read('p:' + item.id);
     // A chapter inherits the old block's status until individually marked.
     if (value === null && item.previousId) value = read('p:' + item.previousId);
     if (isComplete(value)) checked.add(item.id);
   }
+  for(const s of subjects) if(s.id!=="redacao") for(const item of s.items) restoreParts(s,item);
 }
 restoreProgress();
 let activeId = read('materia:cpfn');
@@ -228,7 +230,7 @@ function renderNav(){
 }
 function visibleItems(group){
   const matchGroup=search && normalize(group.title).includes(search);
-  return group.items.filter(i=>(filter==='all'||(filter==='done')===checked.has(i.id))&&(!search||matchGroup||normalize(i.text).includes(search)));
+  return group.items.filter(i=>(filter==='all'||(filter==='done')===checked.has(i.id))&&(!search||matchGroup||partMatches(arvoreAFN(current(),i))));
 }
 function renderGroups(focusNeighbor){
   const subject=current();
@@ -245,6 +247,7 @@ function renderGroups(focusNeighbor){
         reading = '<div class="point-references"><a href="#obra-'+subject.id+'-'+index+'" data-book>'+
           esc(book)+'</a><p>'+esc(objective)+'</p></div>';
       }
+      if(subject.id!=='redacao')return '<div class="point-row">'+markupAFN(subject,g,item)+reading+'</div>';
       return '<div class="point-row"><label class="point"><input type="checkbox" data-point="'+item.id+
         '" '+(checked.has(item.id)?'checked':'')+'><span>'+esc(item.text)+'</span></label>'+
         practiceInputs(item)+reading+'</div>';
@@ -253,6 +256,7 @@ function renderGroups(focusNeighbor){
   }).join('');
   const empty=search?'Nenhum ponto encontrado para essa busca.':filter==='done'?'Nenhum ponto concluído nesta matéria.':'Você concluiu todos os pontos desta matéria.';
   $('groups').innerHTML=html||'<div class="empty" role="status">'+empty+'</div>';
+  for(const box of $('groups').querySelectorAll('[data-partial]'))box.indeterminate=true;
   if(focusNeighbor!==undefined){
     const boxes=Array.from($('groups').querySelectorAll('details[open] input[data-point]'));
     const next=boxes[Math.min(focusNeighbor,boxes.length-1)]||$('filters').querySelector('[aria-pressed=true]');
@@ -329,9 +333,19 @@ $('filters').addEventListener('click',e=>{
 });
 $('find').addEventListener('input',e=>{search=normalize(e.target.value);renderGroups();});
 $('groups').addEventListener('click',e=>{
+  const custom=e.target.closest('[data-add],[data-remove]');
+  if(custom)return editExtraAFN(custom);
+  const toggle=e.target.closest('[data-expand]');
+  if(toggle){
+    expanded.set((search?'find:'+search+':':'')+'sub:'+toggle.dataset.expand,toggle.getAttribute('aria-expanded')!=='true');
+    renderGroups();
+    Array.from($('groups').querySelectorAll('[data-expand]')).find(b=>b.dataset.expand===toggle.dataset.expand)?.focus({preventScroll:true});
+    return;
+  }
   const summary=e.target.closest('summary');if(summary)expanded.set(summary.parentElement.dataset.key,!summary.parentElement.open);
 });
 $('groups').addEventListener('change',e=>{
+  if(e.target.matches('[data-sub]'))return changeAFN(e.target);
   const box=e.target.closest('[data-point]');if(!box)return;
   const id=box.dataset.point;
   if(box.checked)checked.add(id);else checked.delete(id);
@@ -429,7 +443,7 @@ $('backup-file').addEventListener('change', async event => {
     restoreProgress();
     renderStats();
     renderGroups();
-    backupStatus.textContent = 'Progresso restaurado. ' + checked.size + ' pontos concluídos na grade atual.';
+    backupStatus.textContent = 'Progresso restaurado. ' + totalDone(allItems) + ' pontos concluídos na grade atual.';
   } catch (error) {
     backupStatus.textContent = error instanceof SyntaxError || error instanceof TypeError
       ? 'Escolha um arquivo JSON exportado pelo '+projectName+'.'
@@ -505,6 +519,17 @@ $('summary-period').onclick = event => {
     const rows = [];
     for (const group of subject.groups) {
       for (const item of group.items) {
+        const root=arvoreAFN(subject,item);
+        if(root.children.length && root.leaves.some(id=>read('p:'+id)!==null)){
+          const include=node=>{
+            if(node.children.length)return node.children.forEach(include);
+            const value=read('p:'+node.id),day=value?.slice(2);
+            if(isComplete(value) && day>=start && day<=end)
+              rows.push({day,group,item:{text:[item.text,...node.path].join(' › ')},guide:null});
+          };
+          include(root);
+          continue;
+        }
         const value = read('p:'+item.id) ?? (item.previousId && read('p:'+item.previousId));
         const day = value?.slice(2);
         if (isComplete(value) && day >= start && day <= end) {
@@ -614,3 +639,4 @@ $('performance-open').onclick=()=>{
   if (compactSubjects.matches) closeCompactSubjects();
   $('performance-title').focus();
 };
+
