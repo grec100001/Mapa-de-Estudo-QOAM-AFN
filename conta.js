@@ -1,5 +1,5 @@
 // Same origin and storage key on both GitHub Pages sites. Public settings only.
-const projetoAFN = { url: '', publishableKey: '' };
+const projetoAFN = { url: 'https://inpgivqtczajzwblonfu.supabase.co', publishableKey: 'sb_publishable_uJQI16uBpsY6p3JkN0AVRw_108fYIxB' };
 
 async function iniciarConta({app, snapshot, apply, describe, home}) {
   if (!projetoAFN.url || !projetoAFN.publishableKey) return;
