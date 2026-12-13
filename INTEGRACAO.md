@@ -2,7 +2,7 @@
 
 Os links funcionam sem conta. Expanda um assunto e clique em **+ Card** na linha desejada. O Studia abre com o assunto vinculado. Escolha um baralho, preencha a frente e o verso e salve. **Revisar assunto** inclui os cartões dos níveis inferiores e respeita as datas de revisão. Os cartões antigos continuam nos baralhos originais.
 
-As subdivisões são sugestões de estudo. O total geral conta pontos completos do edital e treinos. Uma marca antiga vale para todos os seus subitens até a primeira edição. Antes de migrar, exporte o progresso e os cartões nos dois menus Opções.
+As subdivisões são sugestões de estudo. O total geral conta pontos completos do edital e treinos. Uma marca antiga mantém o ponto concluído com os subitens em aberto. Ao editar a lista ou as marcações, o ponto passa a refletir o detalhe. Para incluir conteúdo próprio, expanda o ponto e escolha **Adicionar subassunto**. Antes de migrar, exporte o progresso e os cartões nos dois menus Opções.
 
 ## Ativação opcional da conta
 

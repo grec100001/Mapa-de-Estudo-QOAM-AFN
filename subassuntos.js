@@ -92,22 +92,45 @@ function loadExtrasAFN(){
 }
 function editExtraAFN(button){
   const item=current().items.find(x=>x.id===button.closest('[data-root]').dataset.root);
-  const root=arvoreAFN(current(),item);
   if(button.dataset.remove){
     if(!confirm('Remover este subassunto e sua marcação? Os cartões serão mantidos no Studia.'))return;
     save('p:'+button.dataset.remove,null);
-  }else{
-    const nome=prompt('Subassunto de '+item.text+' (até 80 caracteres)')?.trim();
-    if(!nome)return;
-    if(nome.length>80||!normalize(nome)||root.children.some(c=>normalize(c.name)===normalize(nome))){
-      alert('Use um nome diferente, com até 80 caracteres.');
+    refreshExtrasAFN(item);
+    return;
+  }
+  const dialog=$('extra-dialog');
+  const field=$('extra-name');
+  $('extra-parent').textContent=current().name+' › '+item.text;
+  field.value='';
+  field.setCustomValidity('');
+  field.oninput=()=>field.setCustomValidity('');
+  $('extra-cancel').onclick=()=>dialog.close();
+  $('extra-form').onsubmit=event=>{
+    event.preventDefault();
+    const nome=field.value.trim();
+    const root=arvoreAFN(current(),item);
+    if(!normalize(nome)||root.children.some(c=>normalize(c.name)===normalize(nome))){
+      field.setCustomValidity('Digite um nome que ainda não esteja nesta lista.');
+      field.reportValidity();
       return;
     }
-    for(const key of root.leaves){
-      if(checked.has(key)&&read('p:'+key)===null)save('p:'+key,read('p:'+item.id)||'1');
+    const key=item.id+'~extra~'+encodeURIComponent(nome);
+    save('p:'+key,'0');
+    if(read('p:'+key)!=='0'){
+      field.setCustomValidity('Não foi possível salvar neste navegador.');
+      field.reportValidity();
+      return;
     }
-    save('p:'+item.id+'~extra~'+encodeURIComponent(nome),'0');
-  }
+    dialog.close();
+    refreshExtrasAFN(item);
+    const added=Array.from($('groups').querySelectorAll('[data-sub]')).find(b=>b.dataset.sub===key);
+    added?.focus({preventScroll:true});
+    added?.scrollIntoView({block:'nearest'});
+    $('announce').textContent=nome+' adicionado a '+item.text;
+  };
+  dialog.showModal();
+}
+function refreshExtrasAFN(item){
   restoreProgress();
   const old=read('p:'+item.id);
   const completed=isComplete(old)?old:'1@'+localDay(new Date());
@@ -133,10 +156,11 @@ function arvoreAFN(subject,item){
 function restoreParts(subject,item){
   const root=arvoreAFN(subject,item);
   if(!root.children.length)return;
-  const previous=checked.has(item.id);
+  // Keep legacy parent marks without claiming detailed study.
+  if(root.leaves.every(key=>read('p:'+key)===null))return;
   for(const key of root.leaves){
     const value=read('p:'+key);
-    if(value===null?previous:isComplete(value)) checked.add(key);
+    if(isComplete(value)) checked.add(key);
   }
   if(root.leaves.every(k=>checked.has(k))) checked.add(item.id);
   else checked.delete(item.id);
@@ -150,17 +174,19 @@ function markupAFN(subject,group,item){
   const root=arvoreAFN(subject,item);
   function row(n){
     const branch=n.children.length>0;
-    const state=n.count===n.leaves.length?'checked':n.count?'data-partial':'';
+    const legacy=n===root && checked.has(item.id) && n.count===0;
+    const state=legacy||n.count===n.leaves.length?'checked':n.count?'data-partial':'';
     const path=[subject.name,group.title,item.text,...n.path].join(' › ');
     const query=new URLSearchParams({afn:n.id,tema:path});
     const href='https://grec100001.github.io/Studia-Cards-app/?'+esc(query);
     const link='<a class="afn-card" href="'+href+'" target="_blank" rel="noopener" aria-label="Criar flashcard de '+esc(path)+'">+ Card</a>';
-    const control='<input type="checkbox" aria-label="'+esc(n.name)+'" data-sub="'+esc(n.id)+'" '+state+'>';
+    const input='<input type="checkbox" aria-label="'+esc(n.name)+'" data-sub="'+esc(n.id)+'" '+state+'>';
+    const control=branch?'<label class="afn-check">'+input+'</label>':input;
     const remove=n.custom?'<button class="afn-remove" aria-label="Remover '+esc(n.name)+'" data-remove="'+esc(n.id)+'">×</button>':'';
     if(!branch)return '<div class="afn-line"><label class="point">'+control+'<span>'+esc(n.name)+'</span></label>'+remove+link+'</div>';
     const open=expanded.get((search?'find:'+search+':':'')+'sub:'+n.id)??Boolean(search&&partMatches(n));
     return '<div class="afn-line point">'+control+'<button type="button" data-expand="'+esc(n.id)+'" aria-expanded="'+!!open+'">'+
-      (open?'▾ ':'▸ ')+esc(n.name)+' <small>'+n.count+'/'+n.leaves.length+'</small></button>'+link+'</div>'+
+      (open?'▾ ':'▸ ')+esc(n.name)+' <small>'+(legacy?'Marcação anterior · ':'')+n.count+'/'+n.leaves.length+'</small></button>'+link+'</div>'+
       '<div class="afn-children" '+(open?'':'hidden')+'>'+n.children.map(row).join('')+
       (n===root?'<button type="button" class="afn-add" data-add>+ Adicionar subassunto</button>':'')+'</div>';
   }
@@ -174,16 +200,16 @@ function changeAFN(box){
   const target=find(root);
   const date='1@'+localDay(new Date());
   if(target.children.length && !confirm((box.checked?'Marcar':'Desmarcar')+' todos os subassuntos de '+target.name+'?')){
-    box.checked=!box.checked;
+    box.checked=target===root?checked.has(item.id):target.count===target.leaves.length;
     box.indeterminate=target.count>0 && target.count<target.leaves.length;
     return;
   }
   for(const key of target.leaves)box.checked?checked.add(key):checked.delete(key);
-  // Materialize inherited values before changing a previously completed parent.
+  // Record every leaf once so an explicit reset survives restore.
   for(const key of root.leaves){
     if(key===item.id)continue;
     const val=read('p:'+key);
-    if(val===null||target.leaves.includes(key))save('p:'+key,checked.has(key)?(target.leaves.includes(key)?date:read('p:'+item.id)||date):'0');
+    if(val===null||target.leaves.includes(key))save('p:'+key,checked.has(key)?date:'0');
   }
   const done=root.leaves.every(key=>checked.has(key));
   if(done)checked.add(item.id);else checked.delete(item.id);
