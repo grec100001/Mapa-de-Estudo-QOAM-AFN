@@ -103,7 +103,10 @@ async function iniciarConta({app, snapshot, apply, describe, home}) {
     document.addEventListener('visibilitychange',()=>save(db));
     window.addEventListener('online',()=>{if(retry!==Infinity)retry=0; schedule();});
     setInterval(()=>{if(active && !document.hidden)save(db);},4000);
-    if(status)status.onclick=()=>account.click();
+    if(status){
+      status.title='Ver detalhes da sincronização';
+      status.onclick=showDetails;
+    }
   });
   async function open(){
     panel.replaceChildren(note,close);
@@ -125,22 +128,42 @@ async function iniciarConta({app, snapshot, apply, describe, home}) {
     }
     const uid=session.user.id;
     const label=session.user.email||'Conta Google';
-    const leave=button('Sair',async()=>{
-      checkedResult(await db.auth.signOut({scope:'local'}));
-      panel.replaceChildren(note,close);
-      note.textContent='Sessão encerrada. A cópia local continua neste navegador.';
-    });
-    panel.prepend(leave);
+
     const query=()=>db.from('estudos_afn').select('payload,revision').eq('owner',uid).eq('app',app).maybeSingle();
     const remote=checkedResult(await query());
     const local=snapshot();
-    note.textContent=label+' · Neste navegador: '+describe(local)+'. Nuvem: '+
-      (remote?describe(remote.payload):'sem cópia')+'. O envio é automático quando as versões estão alinhadas. Para baixar uma cópia, use “Receber neste aparelho”. Sair mantém os dados locais.';
+    if(active!==uid || !panel.open)return;
+    const info=document.createElement('div');
+    info.className='afn-info';
+    function summary(title,data){
+      const box=document.createElement('section');
+      const heading=document.createElement('h3');
+      heading.textContent=title;
+      box.append(heading);
+      if(!data)box.append('Sem cópia');
+      else {
+        const points=data.filter(([k,v])=>k.startsWith(prefix+'p:')&&!k.includes('~')&&isComplete(v)).length;
+        for(const [name,total] of [['Pontos concluídos',points],['Registros totais',data.length]]){
+          const row=document.createElement('div'), value=document.createElement('strong');
+          value.textContent=String(total);
+          row.append(name,value);
+          box.append(row);
+        }
+      }
+      info.append(box);
+    }
+    summary('Neste aparelho',local);
+    summary('Na nuvem',remote?.payload);
+    const hint=document.createElement('small');
+    hint.textContent='Inclui subassuntos e treinos. Os PDFs ficam neste aparelho.';
+    info.append(hint);
+    panel.prepend(info);
+    note.textContent=retry===Infinity?'Escolha qual versão manter.':status.textContent;
     const unchanged=async()=>{
       if(checkedResult(await db.auth.getSession()).session?.user.id!==uid ||
          JSON.stringify(snapshot())!==JSON.stringify(local))throw Error('Atualize a comparação');
     };
-    const send=button('Enviar para a nuvem',async()=>{
+    const send=button('Manter versão deste aparelho',async()=>{
       if(!confirm('Enviar '+describe(local)+' para '+label+'? '+(remote?'Isso substitui a cópia na nuvem.':'')))return;
       await unchanged();
       const table=db.from('estudos_afn');
@@ -150,10 +173,10 @@ async function iniciarConta({app, snapshot, apply, describe, home}) {
       const saved=checkedResult(await change.select('revision').single());
       remember(uid,saved.revision,local);
       panel.replaceChildren(note,close);
-      note.textContent='Cópia enviada. No outro aparelho, abra sua conta e escolha “Receber neste aparelho”.';
+      note.textContent='Cópia enviada. No outro aparelho, clique no status de sincronização e escolha “Receber neste aparelho”.';
     });
-    panel.insertBefore(send,leave);
-    if(remote)panel.insertBefore(button('Receber neste aparelho',async()=>{
+    if(retry===Infinity)panel.insertBefore(send,close);
+    if(remote && JSON.stringify(remote.payload)!==JSON.stringify(local))panel.insertBefore(button('Receber neste aparelho',async()=>{
       if(!confirm('Substituir os dados locais deste aplicativo pelos da conta '+label+'? Uma cópia anterior ficará neste navegador.'))return;
       if(checkedResult(await query())?.revision!==remote.revision)throw Error('Versão alterada');
       await unchanged();
@@ -161,21 +184,53 @@ async function iniciarConta({app, snapshot, apply, describe, home}) {
       apply(remote.payload);
       remember(uid,remote.revision,remote.payload);
       location.reload();
-    }),leave);
+    }),close);
   }
-  function bind(){
-    const trigger=document.getElementById('conta-afn');
-    if(!trigger)return;
-    trigger.hidden=false;
-    trigger.onclick=()=>{
-      document.getElementById('pdf-menu')?.removeAttribute('open');
-      open().catch(()=>note.textContent='Não foi possível consultar a conta. Verifique o projeto e a conexão.');
-    };
+  const menu=document.getElementById('afn-menu');
+  const leave=document.getElementById('afn-leave');
+  function toggleMenu(visible){
+    menu.hidden=!visible;
+    if(active)account.setAttribute('aria-expanded',String(visible));
+    else account.removeAttribute('aria-expanded');
   }
+  function showDetails(){
+    toggleMenu(false);
+    open().catch(()=>note.textContent='Não foi possível consultar a conta. Verifique a conexão.');
+  }
+  account.hidden=false;
+  account.onclick=()=>{
+    document.getElementById('pdf-menu')?.removeAttribute('open');
+    if(active)toggleMenu(menu.hidden);
+    else showDetails();
+  };
+  document.addEventListener('click',e=>{
+    if(!menu.hidden && !account.parentElement.contains(e.target))toggleMenu(false);
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape' && !menu.hidden){toggleMenu(false);account.focus();}
+  });
+  account.parentElement.addEventListener('focusout',e=>{
+    if(e.relatedTarget && !account.parentElement.contains(e.relatedTarget))toggleMenu(false);
+  });
+  leave.onclick=async()=>{
+    leave.disabled=true;
+    try{
+      const db=await ready;
+      await save(db);
+      if((busy || JSON.stringify(snapshot())!==last) &&
+        !confirm('Há alterações sem confirmação na nuvem. Sair e manter a cópia local neste navegador?'))return;
+      checkedResult(await db.auth.signOut({scope:'local'}));
+      toggleMenu(false);
+      account.focus();
+    }catch{show('Não foi possível sair. Tente novamente.');}
+    finally{leave.disabled=false;}
+  };
   ready.then(db=>db?.auth.onAuthStateChange((event,session)=>{
     const uid=session?.user.id||null;
     if(uid!==active){
       active=uid;
+      toggleMenu(false);
+      if(panel.open)panel.close();
       retry=0;
       last='';
       show(uid?'Verificando progresso…':'');
@@ -185,7 +240,9 @@ async function iniciarConta({app, snapshot, apply, describe, home}) {
     if(account){
       const name=session?.user.user_metadata?.full_name?.trim().split(/\s+/)[0];
       account.textContent=uid?(name||session.user.email?.split('@')[0]||'Conta'):'Login';
-      account.title=uid?'Conta e sincronização':'Entrar com Google';
+      account.title=uid?'Menu da conta':'Entrar com Google';
+      if(uid)account.removeAttribute('aria-haspopup');
+      else account.setAttribute('aria-haspopup','dialog');
     }
     const notice=document.getElementById('login-help');
     if(!notice)return;
@@ -201,17 +258,6 @@ async function iniciarConta({app, snapshot, apply, describe, home}) {
     notice.hidden=false;
     notice.querySelector('button').onclick=()=>{notice.hidden=true;};
   }));
-  bind();
-  new MutationObserver(bind).observe(document.body,{childList:true,subtree:true});
-  if(new URLSearchParams(location.search).has('code')){
-    const db=await ready;
-    if(db && (await db.auth.getSession()).data.session){
-      const search=sessionStorage.getItem('afn-voltar');
-      sessionStorage.removeItem('afn-voltar');
-      if(app==='cards' && search?.startsWith('?afn='))location.replace(home+search);
-      else document.getElementById('conta-afn')?.click();
-    }
-  }
 }
 
 const localAFN=key=>key.startsWith(prefix+'p:')||key.startsWith(prefix+'pratica:');
