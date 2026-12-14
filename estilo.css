@@ -432,3 +432,14 @@
   .afn-actions {margin-left:auto}
   #login-help {text-align:left}
 }
+
+.afn-user{position:relative;z-index:6}
+#afn-menu{min-width:100%;width:max-content}
+#afn-menu[hidden]{display:none}
+#conta-afn[aria-expanded]::after{content:"▾";margin-left:5px}
+#conta-afn[aria-expanded=true]::after{content:"▴"}
+#afn-sync:hover{text-decoration:underline}
+.afn-info{display:grid;gap:10px;overflow-wrap:anywhere}
+.afn-info section{padding:12px;background:#eef5f3;border-radius:8px}
+.afn-info h3{margin:0 0 6px;font-size:1rem;color:#16534f}
+.afn-info div{display:flex;justify-content:space-between;gap:12px}
