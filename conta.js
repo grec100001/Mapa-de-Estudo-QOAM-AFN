@@ -36,6 +36,75 @@ async function iniciarConta({app, snapshot, apply, describe, home}) {
   });
   document.head.append(script);
   const checkedResult=({data,error})=>{if(error)throw error;return data};
+  const status=document.getElementById('afn-sync');
+  const account=document.getElementById('conta-afn');
+  const baseKey='afn-sync-base:'+app;
+  let active=null, busy=false, last='', retry=0;
+  function show(message){
+    if(status && status.textContent!==message)status.textContent=message;
+  }
+  function remember(uid,revision,data){
+    localStorage.setItem(baseKey,JSON.stringify({uid,revision}));
+    last=JSON.stringify(data);
+    retry=0;
+    show('Salvo na nuvem');
+  }
+  function conflict(){
+    retry=Infinity;
+    show('Sincronização pausada · comparar versões');
+  }
+  async function save(db){
+    const uid=active;
+    if(!uid || busy || Date.now()<retry)return;
+    busy=true;
+    try {
+      const data=snapshot(), encoded=JSON.stringify(data);
+      if(encoded===last)return;
+      const base=JSON.parse(localStorage.getItem(baseKey)||'null');
+      if(base && base.uid!==uid)return conflict();
+      show('Salvando…');
+      const remote=checkedResult(await db.from('estudos_afn').select('payload,revision')
+        .eq('owner',uid).eq('app',app).maybeSingle());
+      if(active!==uid || JSON.stringify(snapshot())!==encoded)return;
+      if(remote && JSON.stringify(remote.payload)===encoded){
+        remember(uid,remote.revision,data);
+        return;
+      }
+      if((remote?.revision??0)!==(base?.revision??0) || (remote && !data.length))return conflict();
+      if(!remote && !data.length){
+        last=encoded;
+        show('Salvamento automático ativo');
+        return;
+      }
+      if(checkedResult(await db.auth.getSession()).session?.user.id!==uid ||
+         active!==uid || JSON.stringify(snapshot())!==encoded)return;
+      const table=db.from('estudos_afn');
+      const change=remote?table.update({payload:data,revision:remote.revision+1})
+        .eq('owner',uid).eq('app',app).eq('revision',remote.revision)
+        :table.insert({owner:uid,app,payload:data});
+      const saved=checkedResult(await change.select('revision').single());
+      if(active===uid)remember(uid,saved.revision,data);
+    } catch {
+      if(active===uid){
+        retry=Date.now()+15000;
+        show('Envio pendente · nova tentativa automática');
+      }
+    } finally {busy=false;}
+  }
+  ready.then(db=>{
+    if(!db)return;
+    let timer;
+    function schedule(){
+      clearTimeout(timer);
+      timer=setTimeout(()=>save(db),600);
+    }
+    document.addEventListener('click',schedule,true);
+    document.addEventListener('change',schedule,true);
+    document.addEventListener('visibilitychange',()=>save(db));
+    window.addEventListener('online',()=>{if(retry!==Infinity)retry=0; schedule();});
+    setInterval(()=>{if(active && !document.hidden)save(db);},4000);
+    if(status)status.onclick=()=>account.click();
+  });
   async function open(){
     panel.replaceChildren(note,close);
     if(!panel.open)panel.showModal();
@@ -44,7 +113,7 @@ async function iniciarConta({app, snapshot, apply, describe, home}) {
     if(!db){note.textContent='Conta indisponível. Você pode continuar estudando localmente.';return;}
     const session=checkedResult(await db.auth.getSession()).session;
     if(!session){
-      note.textContent='Use a mesma conta nos dois aplicativos. O envio dos dados é opcional.';
+      note.textContent='Use a mesma conta nos dois aplicativos. Após entrar, o progresso deste navegador será salvo automaticamente na sua conta.';
       panel.prepend(button('Entrar com Google',async()=>{
         const redirectTo=new URL(home,location.origin);
         if(location.pathname===redirectTo.pathname && location.search.includes('afn=')){
@@ -66,7 +135,7 @@ async function iniciarConta({app, snapshot, apply, describe, home}) {
     const remote=checkedResult(await query());
     const local=snapshot();
     note.textContent=label+' · Neste navegador: '+describe(local)+'. Nuvem: '+
-      (remote?describe(remote.payload):'sem cópia')+'. Sair mantém os dados locais neste aparelho.';
+      (remote?describe(remote.payload):'sem cópia')+'. O envio é automático quando as versões estão alinhadas. Para baixar uma cópia, use “Receber neste aparelho”. Sair mantém os dados locais.';
     const unchanged=async()=>{
       if(checkedResult(await db.auth.getSession()).session?.user.id!==uid ||
          JSON.stringify(snapshot())!==JSON.stringify(local))throw Error('Atualize a comparação');
@@ -78,9 +147,10 @@ async function iniciarConta({app, snapshot, apply, describe, home}) {
       const change=remote?table.update({payload:local,revision:remote.revision+1})
         .eq('owner',uid).eq('app',app).eq('revision',remote.revision)
         :table.insert({owner:uid,app,payload:local});
-      checkedResult(await change.select('revision').single());
+      const saved=checkedResult(await change.select('revision').single());
+      remember(uid,saved.revision,local);
       panel.replaceChildren(note,close);
-      note.textContent='Cópia enviada. No outro aparelho, abra Login e escolha “Receber neste aparelho”.';
+      note.textContent='Cópia enviada. No outro aparelho, abra sua conta e escolha “Receber neste aparelho”.';
     });
     panel.insertBefore(send,leave);
     if(remote)panel.insertBefore(button('Receber neste aparelho',async()=>{
@@ -89,6 +159,7 @@ async function iniciarConta({app, snapshot, apply, describe, home}) {
       await unchanged();
       localStorage.setItem('afn-anterior-'+app,JSON.stringify(local));
       apply(remote.payload);
+      remember(uid,remote.revision,remote.payload);
       location.reload();
     }),leave);
   }
@@ -102,6 +173,20 @@ async function iniciarConta({app, snapshot, apply, describe, home}) {
     };
   }
   ready.then(db=>db?.auth.onAuthStateChange((event,session)=>{
+    const uid=session?.user.id||null;
+    if(uid!==active){
+      active=uid;
+      retry=0;
+      last='';
+      show(uid?'Verificando progresso…':'');
+      if(status)status.hidden=!uid;
+      if(uid)setTimeout(()=>save(db),0);
+    }
+    if(account){
+      const name=session?.user.user_metadata?.full_name?.trim().split(/\s+/)[0];
+      account.textContent=uid?(name||session.user.email?.split('@')[0]||'Conta'):'Login';
+      account.title=uid?'Conta e sincronização':'Entrar com Google';
+    }
     const notice=document.getElementById('login-help');
     if(!notice)return;
     if(session){notice.hidden=true;return;}
