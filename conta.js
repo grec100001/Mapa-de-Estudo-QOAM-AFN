@@ -97,10 +97,16 @@ async function iniciarConta({app, snapshot, apply, describe, home}) {
     if(!trigger)return;
     trigger.hidden=false;
     trigger.onclick=()=>{
-      trigger.closest('details')?.removeAttribute('open');
+      document.getElementById('pdf-menu')?.removeAttribute('open');
       open().catch(()=>note.textContent='Não foi possível consultar a conta. Verifique o projeto e a conexão.');
     };
   }
+  ready.then(db=>db?.auth.onAuthStateChange((event,session)=>{
+    const trigger=document.getElementById('conta-afn');
+    const help=document.getElementById('login-help');
+    if(trigger)trigger.textContent=session?'Conta':'Login';
+    if(help)help.textContent=session?'Em Conta, envie seu progresso para a nuvem ou receba uma cópia neste dispositivo.':'Faça login para guardar seu progresso na nuvem e sincronizá-lo entre dispositivos.';
+  }));
   bind();
   new MutationObserver(bind).observe(document.body,{childList:true,subtree:true});
   if(new URLSearchParams(location.search).has('code')){
