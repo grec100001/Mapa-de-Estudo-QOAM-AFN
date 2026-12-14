@@ -116,7 +116,7 @@ async function iniciarConta({app, snapshot, apply, describe, home}) {
     if(!db){note.textContent='Conta indisponível. Você pode continuar estudando localmente.';return;}
     const session=checkedResult(await db.auth.getSession()).session;
     if(!session){
-      note.textContent='Após entrar, o progresso desse navegador será salvo automaticamente na sua conta.';
+      note.textContent='Após entrar, o progresso desse navegador será salvo automaticamente na sua conta para utilização em diversos dispositivos.';
       panel.prepend(button('Entrar com Google',async()=>{
         const redirectTo=new URL(home,location.origin);
         if(location.pathname===redirectTo.pathname && location.search.includes('afn=')){
