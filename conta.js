@@ -270,7 +270,7 @@ async function iniciarConta({app, snapshot, apply, describe, home}) {
     }
     if(account){
       const name=session?.user.user_metadata?.full_name?.trim().split(/\s+/)[0];
-      account.textContent=uid?(name||session.user.email?.split('@')[0]||'Conta'):'Login';
+      account.textContent=uid?(name||session.user.email?.split('@')[0]||'Conta').toLocaleUpperCase('pt-BR'):'Login';
       account.title=uid?'Menu da conta':'Entrar com Google';
       if(uid)account.removeAttribute('aria-haspopup');
       else account.setAttribute('aria-haspopup','dialog');
