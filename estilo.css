@@ -421,3 +421,14 @@
   .afn-line.point:has(.afn-check) {background:var(--paper)}
   .afn-children {margin-left:10px}
 }
+
+.afn-actions {display:flex;align-items:center;gap:10px;flex-shrink:0}
+#conta-afn[hidden]{display:none}
+#conta-afn {background:#12625b;color:white;border-color:transparent}
+#conta-afn:hover {background:#094940}
+#login-help {font-size:13px;line-height:1.4;text-align:right;padding-bottom:12px}
+@media(max-width:700px){
+  .mast .mast-inner {display:flex;flex-wrap:wrap;height:auto;gap:9px;padding-block:10px}
+  .afn-actions {margin-left:auto}
+  #login-help {text-align:left}
+}
