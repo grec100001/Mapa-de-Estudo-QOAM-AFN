@@ -80,7 +80,7 @@ async function iniciarConta({app, snapshot, apply, describe, home}) {
         :table.insert({owner:uid,app,payload:local});
       checkedResult(await change.select('revision').single());
       panel.replaceChildren(note,close);
-      note.textContent='Cópia enviada. No outro aparelho, abra Conta e escolha receber.';
+      note.textContent='Cópia enviada. No outro aparelho, abra Login e escolha “Receber neste aparelho”.';
     });
     panel.insertBefore(send,leave);
     if(remote)panel.insertBefore(button('Receber neste aparelho',async()=>{
@@ -102,10 +102,19 @@ async function iniciarConta({app, snapshot, apply, describe, home}) {
     };
   }
   ready.then(db=>db?.auth.onAuthStateChange((event,session)=>{
-    const trigger=document.getElementById('conta-afn');
-    const help=document.getElementById('login-help');
-    if(trigger)trigger.textContent=session?'Conta':'Login';
-    if(help)help.textContent=session?'Em Conta, envie seu progresso para a nuvem ou receba uma cópia neste dispositivo.':'Faça login para guardar seu progresso na nuvem e sincronizá-lo entre dispositivos.';
+    const notice=document.getElementById('login-help');
+    if(!notice)return;
+    if(session){notice.hidden=true;return;}
+    if(event!=='INITIAL_SESSION')return;
+    const now=new Date();
+    const today=[now.getFullYear(),now.getMonth()+1,now.getDate()].join('-');
+    const key='afn:mapa:aviso-login';
+    try {
+      if(localStorage.getItem(key)===today)return;
+      localStorage.setItem(key,today);
+    } catch { return; }
+    notice.hidden=false;
+    notice.querySelector('button').onclick=()=>{notice.hidden=true;};
   }));
   bind();
   new MutationObserver(bind).observe(document.body,{childList:true,subtree:true});
