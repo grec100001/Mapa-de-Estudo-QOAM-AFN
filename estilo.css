@@ -446,3 +446,8 @@
 .afn-info section{padding:12px;background:#eef5f3;border-radius:8px}
 .afn-info h3{margin:0 0 6px;font-size:1rem;color:#16534f}
 .afn-info div{display:flex;justify-content:space-between;gap:12px}
+
+.mast .brand {position:relative; width:394px; max-width:100%; min-width:0}
+.mast .brand .map-banner {display:block;width:100%;height:auto}
+.brand #project-name {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:760px){.mast .brand{width:min(100%,360px)}}
