@@ -465,3 +465,8 @@
   .mast .afn-actions {margin-left:0}
   .map-cover #exam-year {font-size:2.35cqw}
 }
+
+/* O filtro inclui a edição e preserva a arte original no tema claro. */
+:root[data-tema="escuro"] .map-cover {filter:saturate(.62) hue-rotate(135deg) brightness(.82)}
+:root[data-tema="matrix"] .map-cover {filter:grayscale(1) sepia(1) hue-rotate(75deg) saturate(1.65) brightness(.8)}
+:root[data-tema="dark"] .map-cover {filter:grayscale(.94) brightness(.83)}
