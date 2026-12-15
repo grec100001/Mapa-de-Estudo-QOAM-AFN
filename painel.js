@@ -470,7 +470,7 @@ function installEdition(edition) {
   if (!subjects.some(s=>s.id===redacao.id)) subjects.push(redacao);
   allItems=subjects.flatMap(s=>s.items);
   $('current-pdf').href=activePdf;
-  $('exam-year').textContent=edition.year===2026?'2026/2027':String(edition.year);
+  $('exam-year').textContent=String(edition.year)==='2026'?'2026/2027':String(edition.year);
   document.title=projectName+' · '+edition.year;
   expanded.clear();
   filter='all'; search='';
@@ -513,7 +513,7 @@ $('summary-period').onclick = event => {
   if (!period) return;
   const [start,end] = reportRange(new Date(),period);
   const display = day => day.split('-').reverse().join('/');
-  const reportYear = activeYear === 2026 ? '2026/2027' : activeYear;
+  const reportYear = $('exam-year').textContent.trim();
   const lines = ['Relatório para revisão espaçada', projectName+' · '+reportYear+' — Resumo '+period, display(start)+' a '+display(end)];
   let count = 0;
   for (const subject of subjects) {
