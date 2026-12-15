@@ -467,6 +467,6 @@
 }
 
 /* O filtro inclui a edição e preserva a arte original no tema claro. */
-:root[data-tema="escuro"] .map-cover {filter:saturate(.62) hue-rotate(135deg) brightness(.82)}
-:root[data-tema="matrix"] .map-cover {filter:grayscale(1) sepia(1) hue-rotate(75deg) saturate(1.65) brightness(.8)}
+:root[data-tema="escuro"] .map-cover,
 :root[data-tema="dark"] .map-cover {filter:grayscale(.94) brightness(.83)}
+:root[data-tema="matrix"] .map-cover {filter:grayscale(1) sepia(.28) hue-rotate(75deg) brightness(.84)}
