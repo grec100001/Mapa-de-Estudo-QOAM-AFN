@@ -470,7 +470,7 @@ function installEdition(edition) {
   if (!subjects.some(s=>s.id===redacao.id)) subjects.push(redacao);
   allItems=subjects.flatMap(s=>s.items);
   $('current-pdf').href=activePdf;
-  $('exam-year').textContent=edition.year===2026?'AFN 2026/2027':'AFN '+edition.year;
+  $('exam-year').textContent=edition.year===2026?'2026/2027':String(edition.year);
   document.title=projectName+' · '+edition.year;
   expanded.clear();
   filter='all'; search='';
