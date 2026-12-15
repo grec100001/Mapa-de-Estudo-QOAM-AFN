@@ -447,7 +447,11 @@
 .afn-info h3{margin:0 0 6px;font-size:1rem;color:#16534f}
 .afn-info div{display:flex;justify-content:space-between;gap:12px}
 
-.mast .brand {position:relative; width:394px; max-width:100%; min-width:0}
+.mast .mast-inner {height:auto; padding-block:6px; gap:clamp(14px, 1.6vw, 22px)}
+.mast .brand {position:relative; flex:1 1 0%; min-width:0}
 .mast .brand .map-banner {display:block;width:100%;height:auto}
 .brand #project-name {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-@media(max-width:760px){.mast .brand{width:min(100%,360px)}}
+@media(max-width:700px){
+  .mast .mast-inner {gap:8px}
+  .mast .brand {flex:0 0 100%}
+}
