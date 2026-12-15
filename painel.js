@@ -513,7 +513,8 @@ $('summary-period').onclick = event => {
   if (!period) return;
   const [start,end] = reportRange(new Date(),period);
   const display = day => day.split('-').reverse().join('/');
-  const lines = ['Relatório para revisão espaçada', projectName+' · '+activeYear+' — Resumo '+period, display(start)+' a '+display(end)];
+  const reportYear = activeYear === 2026 ? 2027 : activeYear;
+  const lines = ['Relatório para revisão espaçada', projectName+' · '+reportYear+' — Resumo '+period, display(start)+' a '+display(end)];
   let count = 0;
   for (const subject of subjects) {
     const rows = [];
