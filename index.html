@@ -7,7 +7,7 @@
 <title>Mapa de Estudo - QOAM-AFN · 2026</title>
 <link rel="icon" href="./studia-mapa.png" type="image/png">
 <script src="./tema.js"></script>
-<link rel="stylesheet" href="./estilo.css?v=afnbanner3">
+<link rel="stylesheet" href="./estilo.css?v=afnbanner4">
 <script defer src="./programa.js"></script><script defer src="./bibliografia.js"></script><script defer src="./materiais.js"></script><script defer src="./roteiros.js?v=ceccd96"></script><script defer src="./subassuntos.js?v=ceccd96"></script><script defer src="./painel.js?v=ceccd96"></script>
 <script defer src="./conta.js?v=afnnome2"></script><script defer src="./origem-2026.js"></script><script defer src="./edital.js?v=afndicas1"></script>
 </head>
@@ -15,7 +15,7 @@
 <a class="skip" href="#checklist">Ir para a lista de estudo</a>
 <header class="mast">
   <div class="wrap mast-inner">
-    <div class="brand"><img class="map-banner" src="./mapa-titulo.webp" width="1100" height="169" alt=""><span id="project-name">Mapa de Estudo - QOAM-AFN</span></div>
+    <button hidden type="button" id="afn-sync" aria-live="polite"></button>
     <div class="afn-actions">
       <div class="afn-user">
         <button class="source" id="conta-afn" style="max-width:min(32vw,180px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap" hidden type="button" aria-haspopup="dialog">Login</button>
@@ -45,7 +45,6 @@
     </details>
     </div>
   </div>
-  <div class="wrap" style="text-align:right"><button hidden type="button" id="afn-sync" aria-live="polite" style="background:transparent;border:0;padding:0 0 9px;font-size:13px"></button></div>
   <aside class="wrap" id="login-help" hidden aria-label="Aviso de sincronização">
     Faça login para salvar seu progresso na nuvem e sincronizá-lo entre todos os seus aparelhos.
     O envio é automático. No outro aparelho, clique no status de sincronização e escolha “Receber neste aparelho”.
@@ -53,7 +52,10 @@
   </aside>
 </header>
 <main class="wrap">
-<section class="hero" aria-labelledby="title"><div class="art"></div><div class="hero-copy"><div class="exam"><span></span><b id="exam-year">AFN 2026/2027</b></div><h1 id="title">Meu plano de estudos</h1></div></section>
+<div class="map-cover">
+  <h1 class="brand"><img class="map-banner" src="./mapa-titulo.webp" width="1100" height="169" alt=""><span id="project-name">Mapa de Estudo - QOAM-AFN</span></h1>
+  <b id="exam-year">AFN 2026/2027</b>
+</div>
 <section class="stats" aria-label="Resumo do progresso">
 <div class="stat"><div class="stat-main"><span class="stat-icon mint"><i data-icon="chart"></i></span><div><div class="stat-label">Progresso geral</div><strong id="pct">0%</strong></div></div><div class="baseline"><span id="globalbar"></span></div></div>
 <div class="stat"><div class="stat-main"><span class="stat-icon blue"><i data-icon="checked"></i></span><div><div class="stat-label">Pontos concluídos</div><strong id="n-done">0</strong><span class="denom" id="n-total"></span></div></div></div>

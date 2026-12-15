@@ -447,11 +447,21 @@
 .afn-info h3{margin:0 0 6px;font-size:1rem;color:#16534f}
 .afn-info div{display:flex;justify-content:space-between;gap:12px}
 
-.mast .mast-inner {height:auto; padding-block:6px; gap:clamp(14px, 1.6vw, 22px)}
-.mast .brand {position:relative; flex:1 1 0%; min-width:0}
-.mast .brand .map-banner {display:block;width:100%;height:auto}
+.mast .mast-inner {
+  display:flex; align-items:center; justify-content:flex-end;
+  height:auto; padding-block:4px; flex-wrap:wrap; gap:4px 16px;
+}
+#afn-sync {background:transparent;border:0;padding:2px;color:var(--teal);font-size:13px}
+.map-cover {position:relative;container-type:inline-size;margin:8px 0 14px}
+.map-cover .brand {margin:0;display:block}
+.map-cover .map-banner {display:block;width:100%;height:auto}
 .brand #project-name {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.map-cover #exam-year {
+  position:absolute;left:18.5%;top:23%;transform:translate(-50%,-50%);
+  color:#301e0a;font:bold 1.25cqw/1 Georgia,serif;white-space:nowrap;
+  text-shadow:0 1px 2px #ffe6aa;
+}
 @media(max-width:700px){
-  .mast .mast-inner {gap:8px}
-  .mast .brand {flex:0 0 100%}
+  .mast .afn-actions {margin-left:0}
+  .map-cover #exam-year {left:50%;top:17%;font-size:2.45cqw}
 }
