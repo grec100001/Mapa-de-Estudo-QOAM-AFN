@@ -12,7 +12,7 @@ Esta versão é dedicada à preparação para o QOAM-AFN, com foco no programa d
 - Subassuntos personalizáveis, bibliografia e referências de estudo.
 - Criação de flashcards vinculados a assuntos no Studia Cards.
 - Registro de simulados e redações, médias, notas e tempos de estudo da prova.
-- Frequência de estudo: mapa de calor e gráfico de evolução semanal das últimas 48 semanas.
+- Análise de Desempenho: mapa de calor e gráfico de evolução semanal das últimas 48 semanas.
 - Relatórios em TXT com pontos estudados por período (semana, mês ou três meses).
 - Salvamento local, backup/restauração em JSON e reset seletivo.
 - Login com Google e sincronização na nuvem, quando configurados.

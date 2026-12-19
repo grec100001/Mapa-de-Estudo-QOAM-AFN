@@ -15,7 +15,7 @@ Este repositório contém a adaptação para o QOAM-AFN, com a grade de referên
 | Bibliografia e materiais | Consulte as obras, referências e recursos disponíveis para a grade. |
 | Studia Cards | Use **+ Card** nos pontos para abrir a criação de flashcard vinculado ao assunto. Veja [INTEGRACAO.md](INTEGRACAO.md). |
 | Simulado / Redação | Registre acertos por matéria, nota da redação e tempos. |
-| Desempenho | Acompanhe as médias, o calendário de frequência e o gráfico de evolução semanal. |
+| Análise de Desempenho | Acompanhe as médias, o calendário de frequência e o gráfico de evolução semanal. |
 | Relatório | Escolha o período semanal, mensal ou trimestral e baixe o resumo dos pontos em TXT. |
 | Estudar com IA | Abre uma ferramenta externa (NotebookLM). O mapa não gera respostas de IA automaticamente. |
 | Opções | Consulte o programa em PDF, atualize um edital compatível, exporte/restaure/reset o progresso, instale o PWA e escolha estilo e tema. |
@@ -47,7 +47,7 @@ A tabela descreve os parâmetros atualmente implementados no aplicativo; confira
 | Média do simulado | (2 × nota da objetiva + nota da redação) ÷ 3, arredondada a duas casas decimais |
 | Prova de títulos | Fora da média dos simulados apresentada; a aplicação não calcula a classificação oficial completa |
 
-A grade de treino oferece 10 simulados. As médias usam registros disponíveis; a nota final do simulado exige o preenchimento dos acertos das cinco matérias e a nota da redação. Para calcular o tempo médio da prova completa em Desempenho, informe os tempos das cinco matérias e da redação. Registros antigos são preservados para compatibilidade.
+A grade de treino oferece 10 simulados. As médias usam registros disponíveis; a nota final do simulado exige o preenchimento dos acertos das cinco matérias e a nota da redação. Para calcular o tempo médio da prova completa em Análise de Desempenho, informe os tempos das cinco matérias e da redação. Registros antigos são preservados para compatibilidade.
 
 ## 3. Arquitetura
 
