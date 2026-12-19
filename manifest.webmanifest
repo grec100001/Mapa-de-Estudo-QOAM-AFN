@@ -1,7 +1,7 @@
 {
-  "id": "./",
-  "name": "Mapa de Estudos — QOAM-AFN",
-  "short_name": "Mapa QOAM-AFN",
+  "id": "/Mapa-de-Estudo-QOAM-AFN/",
+  "name": "Mapa QOAM-AFN",
+  "short_name": "QOAM-AFN",
   "description": "Mapa de estudos, marcações e desempenho.",
   "lang": "pt-BR",
   "start_url": "./",
