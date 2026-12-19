@@ -144,14 +144,15 @@ function renderStudyActivity(container,records){
   const grid=create('div','study-heat-grid');
   grid.className='study-week-grid';
   grid.setAttribute('aria-label','Mapa de calor de '+data.weeks.length+' semanas');
+  const selectedDate=create('p','study-heat-selected-date');
   const detail=create('p','study-heat-detail');
-  detail.setAttribute('aria-live','polite');
   function showWeek(week){
     const subjects=new Map();
     for(const cell of week.cells)for(const [name,count] of cell.subjects)subjects.set(name,(subjects.get(name)||0)+count);
     const names=[...subjects].sort((a,b)=>b[1]-a[1]).map(([name,count])=>name+': '+count).join(' · ');
     const active=week.cells.filter(cell=>cell.count>0).length;
-    detail.textContent=fullDate(week.cells[0].key)+' a '+fullDate(week.cells.at(-1).key)+' — '+week.total+' ponto(s) · '+active+' dia(s) ativo(s)'+(names?' · '+names:'');
+    selectedDate.textContent=fullDate(week.cells[0].key)+' a '+fullDate(week.cells.at(-1).key);
+    detail.textContent=week.total+' ponto(s) · '+active+' dia(s) ativo(s)'+(names?' · '+names:'');
   }
   data.weeks.forEach((week,i)=>{
     const group=create('div','study-week');
@@ -171,7 +172,12 @@ function renderStudyActivity(container,records){
   legend.append(create('span','','Menos'));
   for(let level=0;level<5;level++){const swatch=create('i','study-heat-cell');swatch.dataset.level=String(level);swatch.title=['0','1–2','3–5','6–9','10+'][level]+' pontos';legend.append(swatch);}
   legend.append(create('span','','Mais'));
-  calendar.append(legend,detail);
+  const footer=create('div','study-heat-footer');
+  footer.setAttribute('aria-live','polite');
+  const dateRow=create('div','study-heat-date-row');
+  dateRow.append(selectedDate,legend);
+  footer.append(dateRow,detail);
+  calendar.append(footer);
   visuals.append(calendar,renderWeeklyTrend(data,create,shortDate,fullDate));
   section.append(visuals);
   showWeek(data.weeks.at(-1));

@@ -126,11 +126,14 @@ test('render preserves both the weekly heatmap and weekly graph in the same sect
   assert.ok(visuals);
   assert.deepEqual(visuals.children.map(n=>n.className),['study-activity-calendar','study-trend']);
   assert.ok(visuals.children[0].children.some(n=>n.className==='study-heat-scroll'));
+  const footer=visuals.children[0].children.find(n=>n.className==='study-heat-footer');
+  const row=footer.children.find(n=>n.className==='study-heat-date-row');
+  assert.deepEqual(row.children.map(n=>n.className),['study-heat-selected-date','study-heat-legend']);
 });
 test('offline resources and HTML are versioned together',()=>{
   const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
   const sw=fs.readFileSync(path.join(root,'sw.js'),'utf8');
-  for(const ref of ['estilo.css?v=wave48','study-activity.js?v=wave48']){
+  for(const ref of ['estilo.css?v=align48','study-activity.js?v=align48']){
     assert.ok(html.includes(ref));assert.ok(sw.includes(ref));
   }
 });
