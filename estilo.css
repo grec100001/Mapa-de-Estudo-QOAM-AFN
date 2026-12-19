@@ -548,17 +548,23 @@
 
 /* 48 semanas: preserve a leitura do mapa de calor, com a curva em uma
    coluna menor. O container, não a janela, define quando empilhar. */
-.study-activity-visuals{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:14px;align-items:start;margin-top:4px}
+.study-activity-visuals{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:12px;align-items:stretch;margin-top:4px}
 .study-activity{container-type:inline-size}
-.study-activity-calendar{min-width:0}
-.study-activity-calendar .study-week-grid{grid-template-columns:repeat(16,minmax(29px,1fr));gap:5px 3px;min-width:509px}
+.study-activity-calendar{min-width:0;border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:var(--raised,var(--paper));display:flex;flex-direction:column;justify-content:space-between}
+.study-activity-calendar .study-heat-scroll{flex:1;display:flex;align-items:center;padding:3px 2px}
+.study-heat-footer{margin-top:6px}
+.study-heat-date-row{display:flex;align-items:center;justify-content:space-between;gap:4px 10px;flex-wrap:wrap}
+.study-heat-selected-date{font-size:.77rem;line-height:1.35;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink);margin:0}
+.study-heat-date-row .study-heat-legend{margin:0 0 0 auto;white-space:nowrap}
+.study-heat-footer .study-heat-detail{margin:4px 0 0;padding:0;min-height:0}
+.study-activity-calendar .study-week-grid{grid-template-columns:repeat(16,minmax(29px,1fr));gap:6px 3px;min-width:509px;width:100%;align-content:center}
 .study-activity-calendar .study-week{gap:3px}
-.study-activity-calendar .study-week .study-heat-cell{height:19px;max-width:24px}
-.study-activity-calendar .study-week .study-heat-date{font-size:.59rem}
-.study-trend{min-width:0;border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:var(--raised,var(--paper))}
+.study-activity-calendar .study-week .study-heat-cell{height:auto;aspect-ratio:1;max-width:30px}
+.study-activity-calendar .study-week .study-heat-date{font-size:.62rem}
+.study-trend{min-width:0;border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:var(--raised,var(--paper));display:flex;flex-direction:column;justify-content:space-between}
 .study-trend-head{display:flex;align-items:baseline;justify-content:space-between;gap:4px 9px;flex-wrap:wrap}
 .study-trend-head h4{font-size:.92rem;margin:0;color:var(--ink)}
-.study-trend-svg{width:100%;height:auto;display:block;max-height:160px;overflow:visible;margin-top:4px;color:var(--glass-progress,var(--theme-progress,var(--teal)))}
+.study-trend-svg{width:100%;height:auto;display:block;max-height:150px;overflow:visible;margin-block:auto;color:var(--glass-progress,var(--theme-progress,var(--teal)))}
 .study-trend-gridline{stroke:var(--line);stroke-width:1;stroke-dasharray:3 4;vector-effect:non-scaling-stroke}
 .study-trend-axis{font-family:inherit;fill:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
 .study-trend-line{stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;fill:none;vector-effect:non-scaling-stroke}
@@ -570,6 +576,6 @@
 .study-trend-detail{font-size:.77rem;line-height:1.45;color:var(--ink);min-height:2.2em;margin:4px 0 0;font-variant-numeric:tabular-nums}
 /* 12 columns at medium widths, preserving every week and its label.
    At narrower sizes the chart goes below, and the calendar reflows to 8. */
-@container(max-width:865px){.study-activity-calendar .study-week-grid{grid-template-columns:repeat(12,minmax(31px,1fr));min-width:405px}}
-@container(max-width:720px){.study-activity-visuals{grid-template-columns:minmax(0,1fr);gap:10px}.study-activity-calendar .study-week-grid{grid-template-columns:repeat(12,minmax(30px,1fr));min-width:393px}.study-trend{width:100%;max-width:440px}}
-@container(max-width:450px){.study-activity-calendar .study-week-grid{grid-template-columns:repeat(8,minmax(29px,1fr));min-width:253px;gap:6px 4px}.study-trend{padding:8px}}
+@container(max-width:880px){.study-activity-calendar .study-week-grid{grid-template-columns:repeat(12,minmax(31px,1fr));min-width:405px}}
+@container(max-width:720px){.study-activity-visuals{grid-template-columns:minmax(0,1fr);gap:10px}.study-activity-calendar .study-week-grid{grid-template-columns:repeat(12,minmax(30px,1fr));min-width:393px}.study-trend{width:100%;max-width:440px;justify-self:center}}
+@container(max-width:450px){.study-activity-calendar .study-week-grid{grid-template-columns:repeat(8,minmax(29px,1fr));min-width:253px;gap:6px 4px}.study-trend,.study-activity-calendar{padding:8px}}
