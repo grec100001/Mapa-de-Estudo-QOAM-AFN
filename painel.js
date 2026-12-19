@@ -462,6 +462,7 @@ window.addEventListener('storage',e=>{
   if (e.key !== null && !e.key.startsWith(prefix + 'p:')) return;
   restoreProgress();
   renderStats();renderGroups();
+  if (!$('performance').hidden) drawCharts();
 
 });
 render();
@@ -480,6 +481,7 @@ function installEdition(edition) {
   filter='all'; search='';
   restoreProgress();
   render();
+  if (!$('performance').hidden) drawCharts();
   if (oldPdf.startsWith('blob:')) URL.revokeObjectURL(oldPdf);
 }
 
@@ -623,15 +625,36 @@ function performanceTable(label,rows){
   return '<table class="perf-table" aria-label="'+label+'"><thead><tr><th scope="col">'+label+
     '</th><th scope="col">Média</th><th scope="col">Tempo médio</th></tr></thead><tbody>'+rows+'</tbody></table>';
 }
+function studyCompletionRecords(){
+  const records=new Map();
+  function record(id,value,subject){
+    if(!isComplete(value))return;
+    records.set(id,{id,day:value==='1'?null:value.slice(2),subject:subject.name});
+  }
+  function parentRecord(item,subject){
+    const value=read('p:'+item.id);
+    if(value!==null)record(item.id,value,subject);
+    else if(item.previousId)record(item.previousId,read('p:'+item.previousId),subject);
+  }
+  for(const subject of subjects)for(const group of subject.groups)for(const item of group.items){
+    const root=arvoreAFN(subject,item);
+    if(root.children.length && root.leaves.some(id=>read('p:'+id)!==null)){
+      for(const id of root.leaves)record(id,read('p:'+id),subject);
+    }else parentRecord(item,subject);
+  }
+  return [...records.values()];
+}
+
 function drawCharts(){
   const data=performanceData(practiceGroups);
   const overall=chartRow('Acertos na objetiva',data.objectiveHits,questionCount,data.objectiveTime)+
     chartRow('Média final',data.finalScore,100,data.totalTime);
   const subjects=data.subjects.map(s=>chartRow(s.name,s.score,s.limit,s.time)).join('');
   $('charts').innerHTML='<div class="perf-heading"><p class="perf-count">Simulados considerados: <strong>'+data.considered+'</strong></p>'+
-    '<div class="perf-formula"><strong>Média final dos simulados</strong><div>(2 × Objetiva + Redação) ÷ 3</div><small>Objetiva = acertos × 2. Cada nota vai de 0 a 100. A Prova de Títulos entra na nota oficial, mas fica fora desta média.</small></div></div><section><h3>Por simulado</h3>'+
+    '</div><div id="study-activity"></div><section><h3>Por simulado</h3>'+
     performanceTable('Prova',overall)+'</section><section><h3>Por matéria</h3>'+
     performanceTable('Matéria',subjects)+'</section><p class="perf-caption">Cada média considera os simulados com registro naquele campo. Para o tempo da prova completa, preencha as cinco matérias e a redação.</p>';
+  renderStudyActivity($('study-activity'),studyCompletionRecords());
 }
 $('performance-open').onclick=()=>{
   $('checklist').hidden=true;
