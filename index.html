@@ -7,15 +7,22 @@
 <title>Mapa de Estudo - QOAM-AFN · 2026</title>
 <link rel="icon" href="./studia-mapa.png" type="image/png">
 <script src="./tema.js"></script>
-<link rel="stylesheet" href="./estilo.css?v=afntema2">
-<script defer src="./programa.js"></script><script defer src="./bibliografia.js"></script><script defer src="./materiais.js"></script><script defer src="./roteiros.js?v=ceccd96"></script><script defer src="./subassuntos.js?v=ceccd96"></script><script defer src="./painel.js?v=edicao2026-2027c"></script>
+<link rel="stylesheet" href="./estilo.css?v=topo-escrevente1">
+<script defer src="./programa.js"></script><script defer src="./bibliografia.js"></script><script defer src="./materiais.js?v=consulta1"></script><script defer src="./roteiros.js?v=ceccd96"></script><script defer src="./subassuntos.js?v=ceccd96"></script><script defer src="./painel.js?v=topo-escrevente1"></script>
 <script defer src="./conta.js?v=login-nuvem1"></script><script defer src="./origem-2026.js"></script><script defer src="./edital.js?v=afndicas1"></script>
 </head>
 <body>
 <a class="skip" href="#checklist">Ir para a lista de estudo</a>
 <header class="mast">
   <div class="wrap mast-inner">
-    <button hidden type="button" id="afn-sync" aria-live="polite"></button>
+    <div class="brand"><span class="brand-badge"><img src="./studia-mapa.png" width="48" height="48" alt=""></span><span>Mapa de Estudos</span></div>
+    <fieldset class="theme-picker">
+      <legend class="sr">Tema de aparência</legend>
+      <label><input class="sr" type="radio" name="tema" value="claro" checked><span><i data-icon="sun"></i>Claro</span></label>
+      <label><input class="sr" type="radio" name="tema" value="escuro"><span><i data-icon="moon"></i>Escuro</span></label>
+      <label><input class="sr" type="radio" name="tema" value="matrix"><span><i data-icon="matrix"></i>Matrix</span></label>
+      <label><input class="sr" type="radio" name="tema" value="dark"><span><i data-icon="contrast"></i>Cinza</span></label>
+    </fieldset>
     <div class="afn-actions">
       <div class="afn-user">
         <button class="source" id="conta-afn" style="max-width:min(32vw,180px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap" hidden type="button" aria-haspopup="dialog">Login</button>
@@ -30,21 +37,11 @@
         <div class="option-help"><button id="update-pdf" type="button" aria-describedby="update-pdf-hint" aria-haspopup="dialog">Atualizar edital</button><small class="option-hint" id="update-pdf-hint">PDFs digitalizados ou com mudanças de estrutura podem exigir OCR ou processamento com IA antes da importação.</small></div>
         <button id="backup-save" type="button">Salvar progresso localmente</button>
         <button id="backup-restore" type="button">Restaurar progresso</button>
-        <div class="option-help"><button id="materials-open" type="button" aria-describedby="materials-open-hint">Upload de arquivos complementares</button><small class="option-hint" id="materials-open-hint">Para extrair texto ou resumir o conteúdo, pode ser necessário usar uma ferramenta de OCR ou IA.</small></div>
-        <details class="theme-menu">
-          <summary>Temas<span id="current-theme"></span></summary>
-          <fieldset class="theme-picker">
-            <legend class="sr">Tema de aparência</legend>
-            <label><input type="radio" name="tema" value="claro" checked>Claro</label>
-            <label><input type="radio" name="tema" value="escuro">Escuro</label>
-            <label><input type="radio" name="tema" value="matrix">Matrix</label>
-            <label><input type="radio" name="tema" value="dark">Cinza</label>
-          </fieldset>
-        </details>
       </div>
     </details>
     </div>
   </div>
+  <div class="wrap sync-row"><button hidden type="button" id="afn-sync" aria-live="polite"></button></div>
 </header>
 <main class="wrap">
 <div class="map-cover">
@@ -96,12 +93,6 @@
     </div>
   </form>
 </dialog>
-<dialog id="materials-dialog" aria-labelledby="materials-title"><h2 id="materials-title">Upload de arquivos complementares</h2>
-  <p class="dialog-hint">Para extrair texto ou resumir o conteúdo, pode ser necessário usar uma ferramenta de OCR ou IA.</p>
-<form id="materials-form"><label>Arquivos <input required type="file" multiple id="materials-files"></label>
-<fieldset id="materials-subjects"><legend>Vincular às matérias</legend></fieldset>
-<p id="materials-status" role="status"></p><button class="review-primary">Salvar arquivos</button>
-<button type="button" id="materials-close" class="review-secondary">Fechar</button></form></dialog>
 <dialog id="import-dialog" aria-labelledby="import-title">
   <div class="review-heading"><h2 id="import-title">Atualizar edital</h2><button type="button" class="review-secondary" id="import-close">Fechar</button></div>
   <p class="dialog-hint">PDFs digitalizados ou com mudanças de estrutura podem exigir OCR ou processamento com IA antes da importação.</p>
