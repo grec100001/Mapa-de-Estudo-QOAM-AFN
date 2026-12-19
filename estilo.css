@@ -579,3 +579,19 @@
 @container(max-width:880px){.study-activity-calendar .study-week-grid{grid-template-columns:repeat(12,minmax(31px,1fr));min-width:405px}}
 @container(max-width:720px){.study-activity-visuals{grid-template-columns:minmax(0,1fr);gap:10px}.study-activity-calendar .study-week-grid{grid-template-columns:repeat(12,minmax(30px,1fr));min-width:393px}.study-trend{width:100%;max-width:440px;justify-self:center}}
 @container(max-width:450px){.study-activity-calendar .study-week-grid{grid-template-columns:repeat(8,minmax(29px,1fr));min-width:253px;gap:6px 4px}.study-trend,.study-activity-calendar{padding:8px}}
+
+/* A prática de prova ganha identidade própria, sem alterar o botão de análise. */
+#side-list .subject-link[data-id="redacao"]{
+  min-height:46px;border:1px solid #328c80;border-radius:9px;
+  background:linear-gradient(115deg,#90e5ce,#53bfb2);
+  color:#103e38;font-weight:700;
+  box-shadow:inset 0 1px 0 #ffffff66,0 2px 5px #123e351a;
+}
+#side-list .subject-link[data-id="redacao"] :is(.ico,.mini){color:#103e38}
+#side-list .subject-link[data-id="redacao"]>span:not(.mini){min-width:0;overflow-wrap:anywhere}
+#side-list .subject-link[data-id="redacao"]:hover{filter:brightness(1.06)}
+#side-list .subject-link[data-id="redacao"].active,#side-list .subject-link[data-id="redacao"][aria-current="true"]{
+  box-shadow:inset 0 0 0 2px #17685e,0 3px 10px #0e55502b;
+}
+#performance-open{line-height:1.2;text-align:center}
+#performance-open .bar-icon{flex-shrink:0}
