@@ -7,15 +7,15 @@
 <title>Mapa de Estudo - QOAM-AFN · 2026</title>
 <link rel="icon" href="./studia-mapa.png" type="image/png">
 <script src="./tema.js"></script>
-<link rel="stylesheet" href="./estilo.css?v=lote-status1">
-<script defer src="./programa.js"></script><script defer src="./bibliografia.js"></script><script defer src="./materiais.js?v=consulta1"></script><script defer src="./roteiros.js?v=ceccd96"></script><script defer src="./subassuntos.js?v=ceccd96"></script><script defer src="./painel.js?v=lote-status1"></script>
+<link rel="stylesheet" href="./estilo.css?v=lote-atividade2">
+<script defer src="./programa.js"></script><script defer src="./bibliografia.js"></script><script defer src="./materiais.js?v=consulta1"></script><script defer src="./roteiros.js?v=ceccd96"></script><script defer src="./subassuntos.js?v=ceccd96"></script><script defer src="./study-activity.js?v=1"></script><script defer src="./painel.js?v=lote-atividade2"></script>
 <script defer src="./conta.js?v=lote-status1"></script><script defer src="./origem-2026.js"></script><script defer src="./edital.js?v=afndicas1"></script>
 </head>
 <body>
 <a class="skip" href="#checklist">Ir para a lista de estudo</a>
 <header class="mast">
   <div class="wrap mast-inner">
-    <div class="brand"><span class="brand-badge"><img src="./studia-mapa.png" width="48" height="48" alt=""></span><span>Mapa de Estudos</span></div>
+    <h1 class="brand afn-brand"><span class="brand-badge"><img src="./studia-mapa.png" width="60" height="60" alt=""></span><span class="afn-brand-title"><span id="project-name">Mapa de Estudos - QOAM-AFN</span><b id="exam-year">2026/2027</b></span></h1>
     <fieldset class="theme-picker">
       <legend class="sr">Tema de aparência</legend>
       <label><input class="sr" type="radio" name="tema" value="claro" checked><span><i data-icon="sun"></i>Claro</span></label>
@@ -44,10 +44,6 @@
   <div class="wrap sync-row"><button type="button" id="afn-sync" aria-live="polite">Salvo neste navegador</button></div>
 </header>
 <main class="wrap">
-<div class="map-cover">
-  <h1 class="brand"><img class="map-banner" src="./mapa-titulo.webp" width="1100" height="169" alt=""><span id="project-name">Mapa de Estudo - QOAM-AFN</span></h1>
-  <b id="exam-year">2026/2027</b>
-</div>
 <section class="stats" aria-label="Resumo do progresso">
 <div class="stat"><div class="stat-main"><span class="stat-icon mint"><i data-icon="chart"></i></span><div><div class="stat-label">Progresso geral</div><strong id="pct">0%</strong></div></div><div class="baseline"><span id="globalbar"></span></div></div>
 <div class="stat"><div class="stat-main"><span class="stat-icon blue"><i data-icon="checked"></i></span><div><div class="stat-label">Pontos concluídos</div><strong id="n-done">0</strong><span class="denom" id="n-total"></span></div></div></div>
@@ -69,7 +65,7 @@
 <nav id="side-list" aria-label="Matérias do programa"></nav><button type="button" id="performance-open" aria-controls="performance"><span class="bar-icon" aria-hidden="true"><i></i><i></i><i></i></span>Desempenho</button>
 </div>
 </aside>
-<section id="performance" class="panel study" hidden aria-labelledby="performance-title"><h2 id="performance-title" tabindex="-1">Desempenho</h2>
+<section id="performance" class="panel study" hidden aria-labelledby="performance-title"><div class="perf-top"><h2 id="performance-title" tabindex="-1">Desempenho</h2><div class="perf-formula"><strong>Média final dos simulados</strong><div>(2 × Objetiva + Redação) ÷ 3</div><small>Objetiva = acertos × 2. Cada nota vai de 0 a 100. A Prova de Títulos entra na nota oficial, mas fica fora desta média.</small></div></div>
 <div id="charts"></div></section>
 <section id="checklist" class="panel study" aria-labelledby="subject" tabindex="-1">
 <div class="study-head"><div class="subject-line"><div class="subject-icon" id="subject-icon"></div><div><div class="kicker" id="scope"></div><h2 id="subject" tabindex="-1"></h2></div></div>
