@@ -1,23 +1,34 @@
-# Mapa AFN e Studia Cards
+# Integração — Mapa QOAM-AFN e Studia Cards
 
-Os links funcionam sem conta. Expanda um assunto e clique em **+ Card** na linha desejada. O Studia abre com o assunto vinculado. Escolha um baralho, preencha a frente e o verso e salve. **Revisar assunto** inclui os cartões dos níveis inferiores e respeita as datas de revisão. Os cartões antigos continuam nos baralhos originais.
+Os links para cartões funcionam sem login. Expanda um tópico ou subassunto e clique em **+ Card**. O Studia abre com o assunto vinculado; escolha o baralho, preencha frente e verso, e salve. Os cartões são mantidos na coleção do Studia, e não no progresso do mapa. A remoção de um subassunto personalizado não apaga os cartões existentes.
 
-As subdivisões são sugestões de estudo. O total geral conta pontos completos do edital e treinos. Uma marca antiga mantém o ponto concluído com os subitens em aberto. Ao editar a lista ou as marcações, o ponto passa a refletir o detalhe. Para incluir conteúdo próprio, expanda o ponto e escolha **Adicionar subassunto**. Antes de migrar, exporte o progresso e os cartões nos dois menus Opções.
+As subdivisões são sugestões de estudo. O progresso geral do mapa conta pontos completos da grade e dos treinos; uma marca antiga pode permanecer como conclusão do ponto antes da edição de seus subitens. Para adicionar conteúdo próprio, expanda o ponto e escolha **Adicionar subassunto**. Faça backup de ambos os aplicativos antes de migrar.
 
 ## Ativação opcional da conta
 
-1. No [Supabase](https://supabase.com/dashboard), abra um projeto e execute supabase.sql uma vez em SQL Editor. O acesso às linhas é limitado ao usuário autenticado.
-2. Em Authentication → Providers → Google copie o callback. No [Google Cloud](https://console.cloud.google.com/auth/clients), crie um cliente Web. Cadastre a origem https://grec100001.github.io e o callback do Supabase nos redirecionamentos autorizados. Se o app estiver em teste, inclua seu e-mail nos usuários de teste. Configure o ID e o segredo do cliente diretamente no painel do Supabase. Nunca grave segredos no GitHub.
-3. Em Authentication → URL Configuration permita estes dois retornos exatos.
+O mapa e o Studia funcionam no modo local, sem configuração de servidor.
 
+1. Para um **novo** projeto de sincronização, abra um projeto Supabase e revise o arquivo [supabase.sql](supabase.sql) antes de executá-lo uma vez no SQL Editor. O esquema de referência separa as cópias por usuário e aplicativo; a política RLS permite acesso pelo titular autenticado. Não execute o script de criação em um banco já configurado.
+2. No Supabase Auth, configure o provedor Google. No Google Cloud, crie/configure um cliente OAuth Web e cadastre as origens e o callback indicado pelo Supabase. Se estiver em modo de teste, autorize as contas de teste. Mantenha as credenciais privadas nos painéis de configuração, nunca no repositório.
+3. Na configuração de URLs do Supabase Auth, autorize os retornos pertinentes. Para a hospedagem original:
    - https://grec100001.github.io/Mapa-de-Estudo-QOAM-AFN/
    - https://grec100001.github.io/Studia-Cards-app/
+4. Para uma instalação própria, configure o endereço e a chave publicável do seu projeto nos respectivos arquivos de configuração de conta. No mapa: `conta.js`; no Studia: `public/conta.js` e a configuração que o aplicativo utiliza para inicializar seu cliente. A lógica de login e armazenamento dos dois aplicativos é diferente; não copie um arquivo inteiro sobre o outro. Use o mesmo backend apenas se ambos estiverem destinados a compartilhar essa infraestrutura. Nunca coloque `service_role`, `sb_secret_` ou segredos OAuth no frontend.
+5. Publique e teste com dados fictícios em perfis distintos de navegador. Entre pelo botão Login e confira o status de sincronização. Teste também com uma segunda conta para validar que uma conta não consegue consultar nem modificar as cópias da outra.
 
-4. Em conta.js do Mapa e public/conta.js do Studia, preencha projetoAFN com a mesma URL de projeto (sem barra no final) e chave pública sb_publishable_. Mantenha as duas cópias da função iniciarConta iguais. Nunca use service_role ou sb_secret_. As aplicações compartilham a origem no GitHub Pages. Hospede apenas código confiável nessa origem.
-5. Publique primeiro o Studia e depois o Mapa. Em Opções → Conta e sincronização entre com Google. O botão fica oculto sem configuração. Teste com dados fictícios em dois navegadores. Verifique que uma segunda conta em outro perfil não consegue consultar a primeira.
+As aplicações da hospedagem original compartilham uma origem web; use somente código confiável nela. Cada uma possui identidade de PWA e chaves de sessão próprias.
 
-## Troca de aparelho
+## Troca de aparelho e conflitos
 
-Em cada aplicativo, escolha **Enviar para a nuvem** no aparelho de origem. No destino, use a mesma conta e escolha **Receber neste aparelho**. Compare as quantidades e exporte uma cópia antes de substituir. A transferência é manual e substitui o conjunto escolhido, sem mesclar edições. Uma alteração remota após a comparação bloqueia a gravação. Reabra o menu para comparar outra vez. Evite editar simultaneamente em aparelhos diferentes.
+O mapa e o Studia possuem envio automático do progresso quando conectados à conta e quando as revisões permitem. Se ocorrer conflito, a sincronização é pausada para que o usuário compare as cópias.
 
-O Mapa transfere marcações, datas e campos dos treinos. Reimporte o mesmo edital no outro aparelho se necessário. PDFs e anexos do Mapa ficam locais. O Studia transfere a coleção inteira, inclusive imagens incorporadas. Coleções grandes podem exceder a cota do navegador ou do servidor. Se ocorrer erro, conserve a cópia de origem. Sair encerra a sessão no navegador e mantém os dados locais. Use perfis de navegador separados em computadores compartilhados.
+1. No aparelho de origem, confirme que o status indica que os dados estão salvos na nuvem. Exporte um backup local por precaução.
+2. No destino, entre com a mesma conta. Consulte o status de sincronização e as quantidades da cópia local e remota.
+3. Se for necessário transferir manualmente, escolha **Manter versão deste aparelho** no mapa de origem (ou a opção de envio indicada no Studia) e **Receber neste aparelho** no destino, conforme as opções disponíveis. Antes de substituir qualquer conjunto, confirme qual cópia é a correta.
+4. Em caso de alteração remota após a comparação, reabra a janela e confira novamente. Não há mesclagem automática de todas as edições em conflito.
+
+O mapa transfere marcações, datas, subassuntos e campos de treino. Reimporte o mesmo edital no outro aparelho se necessário: PDFs e anexos ficam locais. O Studia tem uma coleção própria, com regras de armazenamento e limites de seus cartões e imagens. Consulte o aplicativo correspondente antes de restaurar uma coleção grande.
+
+Sair encerra a sessão sem apagar o progresso local do mapa. Use perfis de navegador separados em computadores compartilhados. O backup do mapa não inclui a coleção de cartões, e vice-versa.
+
+Veja também a [documentação do mapa](DOCUMENTACAO.md).
