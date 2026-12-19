@@ -8,11 +8,12 @@
 <link rel="manifest" href="./manifest.webmanifest?v=pwa-id2">
 <link rel="apple-touch-icon" href="./pwa-icon-192.png">
 <link rel="icon" href="./studia-mapa.png" type="image/png">
-<script src="./tema.js"></script>
 <script defer src="./install-app.js?v=1"></script>
-<link rel="stylesheet" href="./estilo.css?v=tema-menu1">
+<link rel="stylesheet" href="./estilo.css?v=glass1">
+<link rel="stylesheet" href="./glass.css?v=1" id="glass-style">
+<script src="./tema.js?v=glass1"></script>
 <script defer src="./programa.js"></script><script defer src="./bibliografia.js"></script><script defer src="./materiais.js?v=consulta1"></script><script defer src="./roteiros.js?v=ceccd96"></script><script defer src="./subassuntos.js?v=ceccd96"></script><script defer src="./study-activity.js?v=weekly1"></script><script defer src="./painel.js?v=reset1"></script><script defer src="./reset-progress.js?v=1"></script>
-<script defer src="./conta.js?v=lote-status1"></script><script defer src="./origem-2026.js"></script><script defer src="./edital.js?v=afndicas1"></script>
+<script defer src="./conta.js?v=welcome2"></script><script defer src="./origem-2026.js"></script><script defer src="./edital.js?v=afndicas1"></script>
 </head>
 <body>
 <a class="skip" href="#checklist">Ir para a lista de estudo</a>
@@ -36,6 +37,14 @@
         <button id="install-app" type="button" aria-haspopup="dialog">Instalar aplicativo</button>
         <p class="install-menu-hint">Abra em uma janela própria.</p>
         <button id="reset-progress-open" type="button" aria-haspopup="dialog">Resetar progresso</button>
+        <details class="theme-menu">
+          <summary class="theme-menu-summary">Estilo <span id="current-style" class="style-current">Glass</span><i data-icon="down" aria-hidden="true"></i></summary>
+          <fieldset class="theme-picker style-picker">
+            <legend class="sr">Estilo visual</legend>
+            <label><input class="sr" type="radio" name="estilo" value="glass" checked><span>Glass</span></label>
+            <label><input class="sr" type="radio" name="estilo" value="classico"><span>Clássico</span></label>
+          </fieldset>
+        </details>
         <details class="theme-menu">
           <summary class="theme-menu-summary">Temas <span id="current-theme">Claro</span><i data-icon="down" aria-hidden="true"></i></summary>
           <fieldset class="theme-picker">
