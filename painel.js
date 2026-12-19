@@ -29,7 +29,9 @@ const esc = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<'
 const normalize = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR').trim();
 const prefix = 'carta-aa-afn:2026:v1:';
 function storageError(){
-  $('saved').textContent='Salvamento indisponível neste navegador';
+  const status=$('afn-sync');
+  status.dataset.localStorageError='true';
+  status.textContent='Salvamento indisponível neste navegador';
 }
 // A separate key distinguishes new essay scores from the original ten-point scale.
 function essayKey(key){return /^pratica:treino-\d+-redacao-nota$/.test(key);}
