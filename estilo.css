@@ -545,3 +545,31 @@
 .mast-inner .pdf-options .theme-picker label>span{justify-content:center;padding:6px 5px;font-size:.8rem;white-space:nowrap}
 
 .theme-menu-summary .style-current{margin-left:auto;color:var(--muted);font-size:.8rem}
+
+/* 48 semanas: preserve a leitura do mapa de calor, com a curva em uma
+   coluna menor. O container, não a janela, define quando empilhar. */
+.study-activity-visuals{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:14px;align-items:start;margin-top:4px}
+.study-activity{container-type:inline-size}
+.study-activity-calendar{min-width:0}
+.study-activity-calendar .study-week-grid{grid-template-columns:repeat(16,minmax(29px,1fr));gap:5px 3px;min-width:509px}
+.study-activity-calendar .study-week{gap:3px}
+.study-activity-calendar .study-week .study-heat-cell{height:19px;max-width:24px}
+.study-activity-calendar .study-week .study-heat-date{font-size:.59rem}
+.study-trend{min-width:0;border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:var(--raised,var(--paper))}
+.study-trend-head{display:flex;align-items:baseline;justify-content:space-between;gap:4px 9px;flex-wrap:wrap}
+.study-trend-head h4{font-size:.92rem;margin:0;color:var(--ink)}
+.study-trend-svg{width:100%;height:auto;display:block;max-height:160px;overflow:visible;margin-top:4px;color:var(--glass-progress,var(--theme-progress,var(--teal)))}
+.study-trend-gridline{stroke:var(--line);stroke-width:1;stroke-dasharray:3 4;vector-effect:non-scaling-stroke}
+.study-trend-axis{font-family:inherit;fill:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+.study-trend-line{stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;fill:none;vector-effect:non-scaling-stroke}
+.study-trend-hit{fill:transparent;stroke:none;pointer-events:all}
+.study-trend-point{cursor:pointer}
+.study-trend-dot{fill:currentColor;opacity:.55;pointer-events:none}
+.study-trend-point.is-selected .study-trend-dot,.study-trend-point:focus-visible .study-trend-dot{fill:currentColor;stroke:var(--paper);stroke-width:2;r:4.5;opacity:1;vector-effect:non-scaling-stroke}
+.study-trend-point:focus-visible{outline:none}
+.study-trend-detail{font-size:.77rem;line-height:1.45;color:var(--ink);min-height:2.2em;margin:4px 0 0;font-variant-numeric:tabular-nums}
+/* 12 columns at medium widths, preserving every week and its label.
+   At narrower sizes the chart goes below, and the calendar reflows to 8. */
+@container(max-width:865px){.study-activity-calendar .study-week-grid{grid-template-columns:repeat(12,minmax(31px,1fr));min-width:405px}}
+@container(max-width:720px){.study-activity-visuals{grid-template-columns:minmax(0,1fr);gap:10px}.study-activity-calendar .study-week-grid{grid-template-columns:repeat(12,minmax(30px,1fr));min-width:393px}.study-trend{width:100%;max-width:440px}}
+@container(max-width:450px){.study-activity-calendar .study-week-grid{grid-template-columns:repeat(8,minmax(29px,1fr));min-width:253px;gap:6px 4px}.study-trend{padding:8px}}
