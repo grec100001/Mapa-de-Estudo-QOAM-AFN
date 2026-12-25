@@ -1,6 +1,6 @@
 // Cache public application files only, scoped to this map. No auth responses, user data or remote APIs.
 const PREFIX="qoam-afn-offline-";
-const CACHE=PREFIX+'v8-header-menu';
+const CACHE=PREFIX+'v9-header-align';
 const BASE=new URL(self.registration.scope);
 const SHELL=new URL('index.html',BASE).href;
 const FILES=[
@@ -15,7 +15,7 @@ const FILES=[
   "tema.js?v=glass1",
   "glass.css?v=1",
   "install-app.js?v=1",
-  "estilo.css?v=header-menu2",
+  "estilo.css?v=header-align3",
   "programa.js",
   "bibliografia.js",
   "materiais.js?v=consulta1",
