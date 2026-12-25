@@ -595,3 +595,12 @@
 }
 #performance-open{line-height:1.2;text-align:center}
 #performance-open .bar-icon{flex-shrink:0}
+
+/* Keep the account and Options aligned with the right edge of the content,
+   including when the brand wraps to its own line. */
+:root .mast .mast-inner > .afn-actions{margin-inline-start:auto;margin-inline-end:0;justify-content:flex-end;min-width:0}
+:root .mast .mast-inner > .afn-actions > .pdf-menu > .pdf-options{max-height:min(70dvh,540px);overflow-y:auto;overscroll-behavior:contain}
+@media(max-width:760px){
+  :root .mast .mast-inner > .afn-actions{flex:1 1 100%;justify-content:flex-end}
+  :root .mast .mast-inner > .brand{flex:1 1 100%;justify-content:center}
+}
